@@ -1,0 +1,140 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "My Course",
+    "section": "",
+    "text": "Replace this box with a paragraph about your course: what it covers, who it is for, and how students should use these materials. This landing page is HTML-only; each lecture below is published as a reading page, slide deck, and PDF from a single .qmd file.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#lecture-materials",
+    "href": "index.html#lecture-materials",
+    "title": "My Course",
+    "section": "Lecture Materials",
+    "text": "Lecture Materials\n\n\nWeek 1 Getting Started\n\nCourse Introduction (pdf)\n\n\n\nLabs Computing\n\nLab 1: Getting Started",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#readings",
+    "href": "index.html#readings",
+    "title": "My Course",
+    "section": "Readings",
+    "text": "Readings\nAn example of Quarto’s citation support — the readings for this made-up course would be James et al. (2021) (freely available online) and Géron (2022). Cite works anywhere with @key; the reference list is generated from references.bib into the section below.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#references",
+    "href": "index.html#references",
+    "title": "My Course",
+    "section": "References",
+    "text": "References\n\n\nGéron, Aurélien. 2022. Hands-on Machine Learning with Scikit-Learn, Keras, and TensorFlow. 3rd ed. O’Reilly Media.\n\n\nJames, Gareth, Daniela Witten, Trevor Hastie, and Robert Tibshirani. 2021. An Introduction to Statistical Learning, with Applications in r. 2nd ed. Springer.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#copyright",
+    "href": "index.html#copyright",
+    "title": "My Course",
+    "section": "Copyright",
+    "text": "Copyright\nYour Name",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "Labs/lab-1.html",
+    "href": "Labs/lab-1.html",
+    "title": "Lab 1: Getting Started",
+    "section": "",
+    "text": "Work through these exercises in the computer lab. Solutions are hidden behind the folded code blocks — try the exercise first, then click “Code” to check your answer.",
+    "crumbs": [
+      "Labs",
+      "Lab 1: Getting Started"
+    ]
+  },
+  {
+    "objectID": "Labs/lab-1.html#exercise-1-warm-up",
+    "href": "Labs/lab-1.html#exercise-1-warm-up",
+    "title": "Lab 1: Getting Started",
+    "section": "Exercise 1: Warm-up",
+    "text": "Exercise 1: Warm-up\nCompute the mean of the claim amounts claims &lt;- c(...) / claims = [...] for the data below, first with a calculator, then with code:\n\n\nCode\nclaims = [1200, 850, 3400, 560, 2100, 970]",
+    "crumbs": [
+      "Labs",
+      "Lab 1: Getting Started"
+    ]
+  },
+  {
+    "objectID": "Labs/lab-1.html#solution-1",
+    "href": "Labs/lab-1.html#solution-1",
+    "title": "Lab 1: Getting Started",
+    "section": "Solution 1",
+    "text": "Solution 1\n\n\nCode\nsum(claims) / len(claims)\n\n\n1513.3333333333333",
+    "crumbs": [
+      "Labs",
+      "Lab 1: Getting Started"
+    ]
+  },
+  {
+    "objectID": "Labs/lab-1.html#exercise-2-on-your-own",
+    "href": "Labs/lab-1.html#exercise-2-on-your-own",
+    "title": "Lab 1: Getting Started",
+    "section": "Exercise 2: On your own",
+    "text": "Exercise 2: On your own\nAdd a claim of 5000 to the list and recompute the mean. How does the outlier change the result?",
+    "crumbs": [
+      "Labs",
+      "Lab 1: Getting Started"
+    ]
+  },
+  {
+    "objectID": "Lectures/week-1.html",
+    "href": "Lectures/week-1.html",
+    "title": "Week 1: Course Introduction",
+    "section": "",
+    "text": "This is the first lecture of the course. On the website this file is a normal reading page; in a browser with ?print-pdf or via the links above it is also the lecture’s slide deck and PDF handout.",
+    "crumbs": [
+      "Week 1",
+      "Week 1: Course Introduction"
+    ]
+  },
+  {
+    "objectID": "Lectures/week-1.html#quarto-basics",
+    "href": "Lectures/week-1.html#quarto-basics",
+    "title": "Week 1: Course Introduction",
+    "section": "Quarto Basics",
+    "text": "Quarto Basics\n\nText and maths\nSlides and pages are written in plain markdown: italics, bold, strikethrough, links, and bullet lists all work as usual.\nMaths is rendered with KaTeX, inline like e^{i\\pi} + 1 = 0 or displayed:\n\n\\bar{x} = \\frac{1}{n} \\sum_{i=1}^n x_i \\, .\n\n\n\nColumns and images\n\n\nSplit content into columns with the ::: columns / ::: column divs. Put the source of any figure in the slide footer, as on this slide.\n\n\n\n\n\n\nNote\n\n\n\nCallout blocks work in both formats — handy for tips and warnings.\n\n\n\n\n\n\nThe radian and its relation to the circle\n\n\n\n\n\nSource: Wikipedia",
+    "crumbs": [
+      "Week 1",
+      "Week 1: Course Introduction"
+    ]
+  },
+  {
+    "objectID": "Lectures/week-1.html#code-and-output",
+    "href": "Lectures/week-1.html#code-and-output",
+    "title": "Week 1: Course Introduction",
+    "section": "Code and Output",
+    "text": "Code and Output\n\nRunning code\nCode cells execute during quarto render and the output appears in both formats. Hide the code and keep only the output with #| echo: false.\n\n\n\n\n\n\n\n\n\n\nThis is a speaker note. In the deck it only shows in presenter view (press S on the slides) and it never appears in the PDF handout — but on the reading page it renders as a plain block like this one, so don’t put anything here students shouldn’t see.\n\n\n\nDifferent content per format\nSometimes the reading version needs more detail than fits on a slide.\nReading version. This paragraph only appears on the website. Use it for the fuller explanation, derivations, or links that students can read at their own pace.",
+    "crumbs": [
+      "Week 1",
+      "Week 1: Course Introduction"
+    ]
+  },
+  {
+    "objectID": "Lectures/week-1.html#wrap-up",
+    "href": "Lectures/week-1.html#wrap-up",
+    "title": "Week 1: Course Introduction",
+    "section": "Wrap-up",
+    "text": "Wrap-up\n\nNext week\n\nCopy this file as the starting point for each new lecture.\nRegister the new file in the sidebar in _quarto.yml and (optionally) add it to a card on index.qmd.\nRender with quarto render; the slides and PDF are produced alongside the page automatically.",
+    "crumbs": [
+      "Week 1",
+      "Week 1: Course Introduction"
+    ]
+  }
+]

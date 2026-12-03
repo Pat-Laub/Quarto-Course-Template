@@ -1,0 +1,4 @@
+# Only needed if your materials execute Python code (delete the demo cells in
+# Lectures/week-1.qmd and Labs/lab-1.qmd if you don't need this).
+jupyter
+matplotlib

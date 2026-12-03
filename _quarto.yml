@@ -1,0 +1,103 @@
+project:
+  title: "My Course"
+  type: website
+  # Which files Quarto renders (notebooks and stray markdown are skipped).
+  render:
+    - "*.qmd"
+    - "!*.ipynb"
+    - "!*.md"
+  # Committed to git so GitHub Pages can serve the site straight from docs/.
+  output-dir: docs
+  post-render:
+    # Turns every .slides.html deck into a matching .pdf (needs Chrome;
+    # skipped with a warning if Chrome isn't installed).
+    - scripts/print_slides_pdfs.py
+
+website:
+  title: "My Course"
+  page-navigation: true
+  sidebar:
+    # Add an entry here whenever you add a new lecture/lab file.
+    contents:
+      - href: index.qmd
+        text: Home
+      - section: "Week 1"
+        contents:
+          - Lectures/week-1.qmd
+      - section: "Labs"
+        contents:
+          - Labs/lab-1.qmd
+
+# Every content page is rendered twice: once as an HTML reading page and once
+# as a reveal.js slide deck (name.slides.html). Pages opt out in their own
+# front matter — see index.qmd and Labs/lab-1.qmd.
+format:
+  html:
+    theme:
+      light: [serif, html-style.scss]
+      dark: [serif, html-style.scss, html-style-dark.scss]
+    respect-user-color-scheme: true
+    toc: true
+    toc-depth: 3
+    shift-heading-level-by: 1
+    smooth-scroll: false
+    code-copy: hover
+    filters:
+      # Canonicalise the HTML (random cell ids etc.) so committed docs/
+      # doesn't churn between renders.
+      - at: post-render
+        path: filters/deterministic-html.lua
+
+  slide-stage-revealjs:
+    # The fixed 16:9 stage, the reveal.js fixes and the drawing tools all come
+    # from extensions vendored as git subtrees in _extensions/. Refresh with:
+    #   git subtree pull --prefix=_extensions/Pat-Laub/<name> \
+    #       <repo> <tag> --squash
+    output-ext: "slides.html"
+    # Keep slide decks out of the site search results; students should land
+    # on the reading page and use its "Other Formats" links instead.
+    search: false
+    # Appended to the extension's own [serif, slide-stage.scss]. theme/slides.scss
+    # supplies the colours through the stage's two theme hooks; annotate.scss
+    # is a theme layer rather than a plugin stylesheet because it needs the
+    # deck's own colours.
+    theme:
+      - theme/slides.scss
+      - _extensions/Pat-Laub/annotate/annotate.scss
+    controls: true
+    controls-tutorial: true
+    # Keep both slide arrows together in the bottom-right corner, clear of the
+    # drawing rail on the right edge.
+    controls-layout: bottom-right
+    controls-back-arrows: visible
+    navigation-mode: linear
+    logo: theme/logo.svg
+    transition: none
+    slide-number: c/t
+    preview-links: false
+    code-annotations: none
+    # Drawing on slides during a lecture (press D; Esc leaves drawing mode).
+    # Ink is saved per slide in the browser's localStorage, so it survives a
+    # reload but is local to the machine you presented from.
+    revealjs-plugins:
+      - annotate
+    filters:
+      # Automatically adds "Lecture Outline" agenda slides from the H1
+      # section structure (extension vendored in _extensions/).
+      - reveal-auto-agenda
+      - at: post-render
+        path: filters/deterministic-html.lua
+    auto-agenda:
+      heading: Lecture Outline
+
+# Shown on each slide deck's title slide; override in any page's front matter.
+subtitle: "Example Course"
+author: "Your Name"
+
+bibliography: references.bib
+strip-comments: true
+html-math-method: katex
+
+execute:
+  # Show code to students by default; hide per cell with `#| echo: false`.
+  echo: true

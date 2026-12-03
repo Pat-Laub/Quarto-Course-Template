@@ -1,0 +1,45 @@
+---
+title: "My Course"
+subtitle: "Course materials hosted with Quarto — reading pages, slides & PDFs from one source"
+author: "Your Name"
+format:
+  html: default
+---
+
+::: {.course-overview}
+Replace this box with a paragraph about your course: what it covers, who it is for, and how students should use these materials.
+This landing page is HTML-only; each lecture below is published as a reading page, slide deck, and PDF from a single `.qmd` file.
+:::
+
+# Lecture Materials
+
+<!-- One .module-card per week/module. The (pdf) links only work after a full
+     `quarto render` (the post-render script creates the PDFs with Chrome). -->
+
+::: {.lecture-grid}
+
+::: {.module-card}
+#### [Week 1]{.module-label} Getting Started
+- [Course Introduction](/Lectures/week-1.html) [(pdf)](/Lectures/week-1.pdf){.pdf-link}
+:::
+
+::: {.module-card}
+#### [Labs]{.module-label} Computing
+- [Lab 1: Getting Started](/Labs/lab-1.html)
+:::
+
+:::
+
+# Readings
+
+An example of Quarto's citation support — the readings for this made-up course would be @james2021statistical (freely [available online](https://www.statlearning.com)) and @geron2022hands.
+Cite works anywhere with `@key`; the reference list is generated from `references.bib` into the section below.
+
+# References
+
+::: {#refs}
+:::
+
+# Copyright
+
+Your Name

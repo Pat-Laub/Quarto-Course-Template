@@ -1,0 +1,34 @@
+---
+title: "Lab 1: Getting Started"
+# Labs are reading pages only — this front matter overrides the project-level
+# list of formats, so no slide deck is produced for this file.
+format: html
+# Fold code by default so solutions start hidden (students click to reveal).
+code-fold: true
+---
+
+Work through these exercises in the computer lab.
+Solutions are hidden behind the folded code blocks — try the exercise first, then click "Code" to check your answer.
+
+# Exercise 1: Warm-up
+
+Compute the mean of the claim amounts `claims <- c(...)` / `claims = [...]` for the data below, first with a calculator, then with code:
+
+```{python}
+#| code-fold: show
+claims = [1200, 850, 3400, 560, 2100, 970]
+```
+
+# Solution 1
+
+```{python}
+sum(claims) / len(claims)
+```
+
+# Exercise 2: On your own
+
+Add a claim of 5000 to the list and recompute the mean.
+How does the outlier change the result?
+
+<!-- Teaching staff: write your own solution cell below; it stays folded until
+     clicked because of code-fold: true above. -->

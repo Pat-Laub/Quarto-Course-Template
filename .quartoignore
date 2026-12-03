@@ -1,0 +1,16 @@
+# Files excluded when someone runs
+#   quarto use template Pat-Laub/Quarto-Course-Template
+# so they get a clean starting point.
+#
+# Rendered output (recreated by `quarto render`).
+docs/**
+# Local Python environment and Quarto's own caches.
+.venv/**
+.quarto/**
+_freeze/**
+**/.jupyter_cache/**
+**/__pycache__/**
+.DS_Store
+
+# Stray per-document render artifacts (regenerated on render)
+**/*_files/**

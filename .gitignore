@@ -1,0 +1,27 @@
+# Quarto internals & caches
+/.quarto/
+/_freeze/
+**/.jupyter_cache/
+**/__pycache__/
+**/*.quarto_ipynb
+
+# Python environment (see README); this may be a directory or a local symlink.
+/.venv
+
+# Stray outputs from rendering single files outside the project build
+*_files/
+
+# OS noise
+.DS_Store
+
+# Note: docs/ is committed on purpose — GitHub Pages serves the site from it.
+!docs/**/*_files/
+!docs/**/*_files/**
+
+# Dropbox sync artifacts (this project lives in a synced folder)
+*conflicted copy*
+
+# Playwright
+node_modules/
+test-results/
+playwright-report/
