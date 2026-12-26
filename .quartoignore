@@ -14,3 +14,11 @@ _freeze/**
 
 # Stray per-document render artifacts (regenerated on render)
 **/*_files/**
+
+# Browser tests of the template itself.
+package.json
+package-lock.json
+playwright.config.js
+tests/**
+test-results/**
+node_modules/**
