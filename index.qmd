@@ -1,6 +1,6 @@
 ---
 title: "My Course"
-subtitle: "Course materials hosted with Quarto — reading pages, slides & PDFs from one source"
+subtitle: "Course materials hosted with Quarto — web pages, slides & PDFs from one source"
 author: "Your Name"
 format:
   html: default
@@ -8,7 +8,7 @@ format:
 
 ::: {.course-overview}
 Replace this box with a paragraph about your course: what it covers, who it is for, and how students should use these materials.
-This landing page is HTML-only; each lecture below is published as a reading page, slide deck, and PDF from a single `.qmd` file.
+This landing page is HTML-only; each lecture below is published as a web version, slide deck, and PDF from a single `.qmd` file.
 :::
 
 # Lecture Materials

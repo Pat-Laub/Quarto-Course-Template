@@ -1,6 +1,6 @@
 ---
 title: "Lab 1: Getting Started"
-# Labs are reading pages only — this front matter overrides the project-level
+# Labs are web pages only — this front matter overrides the project-level
 # list of formats, so no slide deck is produced for this file.
 format: html
 # Fold code by default so solutions start hidden (students click to reveal).

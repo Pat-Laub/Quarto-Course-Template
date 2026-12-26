@@ -11,7 +11,7 @@ format-links:
     icon: file-pdf
 ---
 
-<!-- This one file produces BOTH the reading page (week-1.html) and the
+<!-- This one file produces BOTH the web version (week-1.html) and the
      slides (week-1.slides.html). Authoring conventions:
 
        #  H1  -> starts a new topic: a section-divider slide plus an entry in
@@ -21,7 +21,7 @@ format-links:
      Everything below also reads sensibly top-to-bottom as an HTML page. -->
 
 This is the first lecture of the course.
-On the website this file is a normal reading page; in a browser with `?print-pdf` or via the links above it is also the lecture's slide deck and PDF handout.
+On the website this file is a normal web page; in a browser with `?print-pdf` or via the links above it is also the lecture's slide deck and PDF handout.
 
 # Quarto Basics {data-visibility="uncounted"}
 
@@ -82,17 +82,17 @@ ax.set_title("Plots render into both the page and the slides");
 
 ::: {.notes}
 This is a speaker note. In the deck it only shows in presenter view (press S
-on the slides) and it never appears in the PDF handout — but on the reading
-page it renders as a plain block like this one, so don't put anything here
+on the slides) and it never appears in the PDF handout — but on the web
+version it renders as a plain block like this one, so don't put anything here
 students shouldn't see.
 :::
 
 ## Different content per format
 
-Sometimes the reading version needs more detail than fits on a slide.
+Sometimes the web version needs more detail than fits on a slide.
 
 ::: {.content-visible when-format="html"}
-**Reading version.** This paragraph only appears on the website.
+**Web version.** This paragraph only appears on the website.
 Use it for the fuller explanation, derivations, or links that students can read at their own pace.
 :::
 
