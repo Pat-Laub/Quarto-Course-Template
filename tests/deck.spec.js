@@ -7,10 +7,6 @@ const root = path.join(__dirname, '..');
 const DECK = '/docs/Lectures/week-1.slides.html';
 const READING = '/docs/Lectures/week-1.html';
 
-// Behaviour, not geometry. This template is still on reveal's own 1120x700
-// scaling; when it moves onto the slide-stage extension the numbers all change
-// but everything asserted here has to keep working, which is the point.
-
 async function openDeck(page, suffix = '') {
   const failures = [];
   page.on('response', r => { if (r.status() >= 400) failures.push(`${r.status()} ${r.url()}`); });
@@ -27,10 +23,11 @@ test('the deck loads cleanly', async ({ page }) => {
   await expect(page.locator('section#title-slide')).toBeAttached();
 });
 
-test('the reading page and the deck are both published', async ({ page }) => {
+test('the web version and the deck are both published', async ({ page }) => {
   const response = await page.goto(READING);
   expect(response.status()).toBe(200);
   await expect(page.locator('h1, h2').first()).toBeVisible();
+  await expect(page.locator('.quarto-alternate-formats a')).toHaveText([/Slides \(html\)/, /Slides \(pdf\)/]);
 });
 
 // The one that catches a selective `git add`: changing the theme SCSS rehashes
