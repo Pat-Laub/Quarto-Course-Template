@@ -4,12 +4,12 @@ Convert the RevealJS decks to PDF with Reveal's own print-pdf mode.
 
 Replaces decktape_pdfs.py without the decktape Node.js package: each deck is
 loaded in headless Chrome with ?print-pdf appended, which makes Reveal lay
-every slide out as a fixed-size page (the deck's configured 1120x700), and
+every slide out as a fixed-size page (the authored 3744x2106 stage), and
 Chrome's --print-to-pdf captures that print view. pdfMaxPagesPerSlide=1 is
 passed through the query string (Reveal merges query params into its config)
 so an overflowing slide is clipped to one page, like decktape's screenshots.
 
-Differences from the decktape output: pages are the deck's 1120x700 rather
+Differences from the decktape output: pages are the 3744x2106 stage rather
 than decktape's 1280x720 viewport, and text/vector graphics stay vector
 instead of being screenshot pixels — smaller files, selectable text.
 
@@ -19,12 +19,9 @@ rewrites each .slides.html on the fly before Chrome sees it:
      reliably under headless Chrome, leaving grey boxes in the PDF.
   2. Inject a requestAnimationFrame shim, without which Reveal's print-view
      setup stalls and prints one blank page (see RAF_SHIM_JS).
-The rest of what the print view needs — 16:9 pages, live-view slide numbers
-and Quarto's per-slide footers, which Reveal's print view drops — is done by
-print-fixes.js in the annotate extension, which every deck already loads. It
-therefore applies equally when a deck's own ?print-pdf view is opened in a
-browser, which is how the annotation panel's printer button saves a lecture's
-ink with the slides.
+The rest of what the print view needs (whole-stage pages, live-view slide
+numbers and Quarto's per-slide footers) is done by print-view.html in the
+slide-stage extension, which every deck already loads.
 
 (The menu icons that decktape had to hide with injected CSS are already
 hidden by Quarto's own html.print-pdf rules in print view, and annotate.js's
@@ -230,11 +227,18 @@ class RewritingHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
 
+class PrintServer(socketserver.ThreadingTCPServer):
+    # The default backlog of 5 resets connections when Chrome asks for a deck's
+    # files at once, and each reset file is silently missing from its PDF.
+    request_queue_size = 128
+    daemon_threads = True
+
+
 def start_local_server(directory):
     handler_class = lambda *args, **kwargs: RewritingHandler(
         *args, directory=directory, **kwargs
     )
-    server = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler_class)
+    server = PrintServer(("127.0.0.1", 0), handler_class)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     port = server.server_address[1]
     return server, f"http://127.0.0.1:{port}"
@@ -265,33 +269,33 @@ def _pdf_page_count(path):
 
 
 def _deck_slide_count(path):
-    """Number of <section> tags in the deck file — an upper bound on slides."""
+    """Number of slides in the deck: the <section>s with none inside them."""
     try:
         with open(path, "r", encoding="utf-8", errors="replace") as f:
-            return len(re.findall(r"<section\b", f.read()))
+            tags = re.findall(r"<section\b|</section>", f.read())
     except OSError:
         return 0
+    return sum(a != "</section>" and b == "</section>" for a, b in zip(tags, tags[1:]))
 
 
 def print_to_pdf(url, output, timeout=240, deck=None, attempts=3):
     """Print the deck at `url` (already in print-pdf mode) to `output`.
 
-    A safety net for the blank-page failure RAF_SHIM_JS fixes: if Chrome ever
-    still captures the page before Reveal lays out the print view, the PDF is
-    a single blank page. Detect that signature (a one-page PDF for a
-    multi-section deck) and retry after a short settle delay; accept the last
-    attempt either way, warning so the deck can be re-run.
+    A PDF with fewer pages than the deck has slides was captured before Reveal
+    finished its print view, or without some of its files. Retry it; accept
+    the last attempt either way, warning so the deck can be re-run.
     """
     expected = _deck_slide_count(deck) if deck else 0
     for attempt in range(1, attempts + 1):
         _print_once(url, output, timeout)
-        if expected <= 1 or _pdf_page_count(output) > 1:
+        pages = _pdf_page_count(output)
+        if pages >= expected:
             return output
         if attempt < attempts:
             time.sleep(2)
     print(
-        f"warning: {output} has 1 page but the deck has ~{expected} "
-        "sections — the PDF may be blank; re-run the script to redo it."
+        f"warning: {output} has {pages} pages but the deck has {expected} "
+        "slides; re-run the script to redo it."
     )
     return output
 
