@@ -28,14 +28,16 @@ website:
         contents:
           - Labs/lab-1.qmd
 
-# Every content page is rendered twice: once as an HTML reading page and once
+# Every content page is rendered twice: once as a web version and once
 # as a reveal.js slide deck (name.slides.html). Pages opt out in their own
 # front matter — see index.qmd and Labs/lab-1.qmd.
 format:
   html:
+    # The look of the pages, and how the slides are laid out on them, come from
+    # the lecture-webpages extension; theme/web.scss only sets the colours and type.
     theme:
-      light: [serif, html-style.scss]
-      dark: [serif, html-style.scss, html-style-dark.scss]
+      light: [_extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss]
+      dark: [_extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages-dark.scss]
     respect-user-color-scheme: true
     toc: true
     toc-depth: 3
@@ -43,6 +45,7 @@ format:
     smooth-scroll: false
     code-copy: hover
     filters:
+      - lecture-webpages
       # Canonicalise the HTML (random cell ids etc.) so committed docs/
       # doesn't churn between renders.
       - at: post-render
@@ -55,22 +58,27 @@ format:
     #       <repo> <tag> --squash
     output-ext: "slides.html"
     # Keep slide decks out of the site search results; students should land
-    # on the reading page and use its "Other Formats" links instead.
+    # on the web version and use its "Other Formats" links instead.
     search: false
-    # Appended to the extension's own [serif, slide-stage.scss]. theme/slides.scss
-    # supplies the colours through the stage's two theme hooks; annotate.scss
-    # is a theme layer rather than a plugin stylesheet because it needs the
-    # deck's own colours.
+    # Added after the extension's own slide-stage.scss. theme/slides.scss
+    # supplies the colours and type; annotate.scss is listed here because it uses
+    # the deck's colours.
     theme:
       - theme/slides.scss
       - _extensions/Pat-Laub/annotate/annotate.scss
     controls: true
+    # Arrows and corner buttons show only while the mouse moves; a touch screen
+    # always shows them.
+    stage-chrome: auto-hide
+    progress-pop: true
     controls-tutorial: true
     # Keep both slide arrows together in the bottom-right corner, clear of the
     # drawing rail on the right edge.
     controls-layout: bottom-right
     controls-back-arrows: visible
     navigation-mode: linear
+    # No blackout on V, B or . -- too easy to bump.
+    pause: false
     logo: theme/logo.svg
     transition: none
     slide-number: c/t
@@ -79,9 +87,11 @@ format:
     # Drawing on slides during a lecture (press D; Esc leaves drawing mode).
     # Ink is saved per slide in the browser's localStorage, so it survives a
     # reload but is local to the machine you presented from.
-    revealjs-plugins:
-      - annotate
+    annotate:
+      # Save the annotated slides through the browser's own print of the deck.
+      pdf: print
     filters:
+      - annotate
       # Automatically adds "Lecture Outline" agenda slides from the H1
       # section structure (extension vendored in _extensions/).
       - reveal-auto-agenda

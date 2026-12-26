@@ -1,6 +1,6 @@
 # Quarto-Course-Template
 
-A [Quarto](https://quarto.org) template for a course website. Each lecture is written once, as a single `.qmd` file, and published as a reading page, a slide deck and a PDF of the slides.
+A [Quarto](https://quarto.org) template for a course website. Each lecture is written once, as a single `.qmd` file, and published as a web version, a slide deck and a PDF of the slides.
 
 ## Set up
 
@@ -37,4 +37,4 @@ The password only protects the HTML pages: PDFs, images and `search.json` stay r
 
 ## Changing the look
 
-The slide colours are in `theme/slides.scss` and the logo is `theme/logo.svg`; the website styles are `html-style.scss` (light) and `html-style-dark.scss` (dark mode).
+The slide colours are in `theme/slides.scss`, the web page colours are in `theme/web.scss` and the logo is `theme/logo.svg`. Everything else comes from the extensions in `_extensions/Pat-Laub/`: `slide-stage` does the slides, `lecture-webpages` the web pages (light and dark) and `annotate` the drawing tools.
