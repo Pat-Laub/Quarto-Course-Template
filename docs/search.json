@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "My Course",
     "section": "",
-    "text": "Replace this box with a paragraph about your course: what it covers, who it is for, and how students should use these materials. This landing page is HTML-only; each lecture below is published as a reading page, slide deck, and PDF from a single .qmd file.",
+    "text": "Replace this box with a paragraph about your course: what it covers, who it is for, and how students should use these materials. This landing page is HTML-only; each lecture below is published as a web version, slide deck, and PDF from a single .qmd file.",
     "crumbs": [
       "Home"
     ]
@@ -98,7 +98,7 @@
     "href": "Lectures/week-1.html",
     "title": "Week 1: Course Introduction",
     "section": "",
-    "text": "This is the first lecture of the course. On the website this file is a normal reading page; in a browser with ?print-pdf or via the links above it is also the lecture’s slide deck and PDF handout.",
+    "text": "This is the first lecture of the course. On the website this file is a normal web page; in a browser with ?print-pdf or via the links above it is also the lecture’s slide deck and PDF handout.",
     "crumbs": [
       "Week 1",
       "Week 1: Course Introduction"
@@ -120,7 +120,7 @@
     "href": "Lectures/week-1.html#code-and-output",
     "title": "Week 1: Course Introduction",
     "section": "Code and Output",
-    "text": "Code and Output\n\nRunning code\nCode cells execute during quarto render and the output appears in both formats. Hide the code and keep only the output with #| echo: false.\n\n\n\n\n\n\n\n\n\n\nThis is a speaker note. In the deck it only shows in presenter view (press S on the slides) and it never appears in the PDF handout — but on the reading page it renders as a plain block like this one, so don’t put anything here students shouldn’t see.\n\n\n\nDifferent content per format\nSometimes the reading version needs more detail than fits on a slide.\nReading version. This paragraph only appears on the website. Use it for the fuller explanation, derivations, or links that students can read at their own pace.",
+    "text": "Code and Output\n\nRunning code\nCode cells execute during quarto render and the output appears in both formats. Hide the code and keep only the output with #| echo: false.\n\n\n\n\n\n\n\n\n\n\nThis is a speaker note. In the deck it only shows in presenter view (press S on the slides) and it never appears in the PDF handout — but on the web version it renders as a plain block like this one, so don’t put anything here students shouldn’t see.\n\n\n\nDifferent content per format\nSometimes the web version needs more detail than fits on a slide.\nWeb version. This paragraph only appears on the website. Use it for the fuller explanation, derivations, or links that students can read at their own pace.",
     "crumbs": [
       "Week 1",
       "Week 1: Course Introduction"
