@@ -37,4 +37,4 @@ The password only protects the HTML pages: PDFs, images and `search.json` stay r
 
 ## Changing the look
 
-The slide colours are in `theme/slides.scss`, the web page colours are in `theme/web.scss` and the logo is `theme/logo.svg`. Everything else comes from the extensions in `_extensions/Pat-Laub/`: `slide-stage` does the slides, `lecture-webpages` the web pages (light and dark) and `annotate` the drawing tools.
+The slide colours are in `theme/slides.scss`, the web page colours are in `theme/web.scss` and the logo is `theme/logo.svg`. Everything else comes from the extensions in `_extensions/Pat-Laub/`: `lecture-slides` does the slides, `lecture-webpages` the web pages (light and dark) and `annotate` the drawing tools.

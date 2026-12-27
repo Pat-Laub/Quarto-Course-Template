@@ -4,7 +4,7 @@ title: "Week 1: Course Introduction"
 # automatically by scripts/print_slides_pdfs.py after a full render).
 format-links:
   - html
-  - format: slide-stage-revealjs
+  - format: lecture-slides-revealjs
     text: Slides (html)
   - text: Slides (pdf)
     href: week-1.pdf

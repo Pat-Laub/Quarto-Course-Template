@@ -21,7 +21,7 @@ rewrites each .slides.html on the fly before Chrome sees it:
      setup stalls and prints one blank page (see RAF_SHIM_JS).
 The rest of what the print view needs (whole-stage pages, live-view slide
 numbers and Quarto's per-slide footers) is done by print-view.html in the
-slide-stage extension, which every deck already loads.
+lecture-slides extension, which every deck already loads.
 
 (The menu icons that decktape had to hide with injected CSS are already
 hidden by Quarto's own html.print-pdf rules in print view, and annotate.js's
