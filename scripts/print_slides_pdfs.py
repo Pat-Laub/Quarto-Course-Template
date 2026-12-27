@@ -4,12 +4,12 @@ Convert the RevealJS decks to PDF with Reveal's own print-pdf mode.
 
 Replaces decktape_pdfs.py without the decktape Node.js package: each deck is
 loaded in headless Chrome with ?print-pdf appended, which makes Reveal lay
-every slide out as a fixed-size page (the authored 3744x2106 stage), and
+every slide out as a fixed-size page (the authored 1248x702 stage), and
 Chrome's --print-to-pdf captures that print view. pdfMaxPagesPerSlide=1 is
 passed through the query string (Reveal merges query params into its config)
 so an overflowing slide is clipped to one page, like decktape's screenshots.
 
-Differences from the decktape output: pages are the 3744x2106 stage rather
+Differences from the decktape output: pages are the 1248x702 stage rather
 than decktape's 1280x720 viewport, and text/vector graphics stay vector
 instead of being screenshot pixels — smaller files, selectable text.
 
