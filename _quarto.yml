@@ -8,6 +8,8 @@ project:
     - "!*.md"
   # Committed to git so GitHub Pages can serve the site straight from docs/.
   output-dir: docs
+  resources:
+    - /theme/pagella/fonts/
   post-render:
     # Turns every .slides.html deck into a matching .pdf (needs Chrome;
     # skipped with a warning if Chrome isn't installed).
@@ -36,9 +38,11 @@ format:
     # The look of the pages, and how the slides are laid out on them, come from
     # the lecture-webpages extension; theme/web.scss only sets the colours and type.
     theme:
-      light: [_extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss]
-      dark: [_extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages-dark.scss]
+      light: [theme/pagella/fonts.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss]
+      dark: [theme/pagella/fonts.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages-dark.scss]
     respect-user-color-scheme: true
+    css: theme/pagella/katex-pagella.css
+    include-in-header: theme/pagella/pagella-metrics.html
     toc: true
     toc-depth: 3
     shift-heading-level-by: 1
@@ -64,8 +68,11 @@ format:
     # supplies the colours and type; annotate.scss is listed here because it uses
     # the deck's colours.
     theme:
+      - theme/pagella/fonts.scss
       - theme/slides.scss
       - _extensions/Pat-Laub/annotate/annotate.scss
+    css: theme/pagella/katex-pagella.css
+    include-in-header: theme/pagella/pagella-metrics.html
     controls: true
     # Arrows and corner buttons show only while the mouse moves; a touch screen
     # always shows them.
@@ -106,7 +113,9 @@ author: "Your Name"
 
 bibliography: references.bib
 strip-comments: true
-html-math-method: katex
+html-math-method:
+  method: katex
+  url: "https://cdn.jsdelivr.net/npm/katex@0.18.7/dist/"
 
 execute:
   # Show code to students by default; hide per cell with `#| echo: false`.
