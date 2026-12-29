@@ -89,17 +89,8 @@ test('the annotation layer draws and survives a reload', async ({ page }) => {
   await expect(paths).toHaveCount(1);
 
   // The save to localStorage is debounced.
-  await page.waitForTimeout(600);
+  await page.waitForFunction(() => Object.keys(localStorage).some(k => /^reveal-ink-v\d+:/.test(k)));
   await page.reload();
   await page.waitForFunction(() => window.Reveal && Reveal.isReady());
   await expect(page.locator('svg.ink-pen path')).toHaveCount(1);
-});
-
-test('ink is stored per slide against a stable key', async ({ page }) => {
-  await openDeck(page);
-  const stored = await page.evaluate(() => {
-    const key = 'reveal-ink:' + location.pathname;
-    return { key, present: localStorage.getItem(key) !== null };
-  });
-  expect(stored.key).toContain('week-1.slides.html');
 });
