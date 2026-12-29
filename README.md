@@ -8,7 +8,7 @@ A [Quarto](https://quarto.org) template for a course website. Each lecture is wr
 2. In an empty folder, run
 
    ```bash
-   quarto use template Pat-Laub/Quarto-Course-Template
+   quarto use template Pat-Laub/Quarto-Course-Template@master
    ```
 
 3. Put your course name in `_quarto.yml` (`title` appears twice, plus the `subtitle` and `author` shown on every title slide) and in `index.qmd`.
@@ -30,10 +30,15 @@ In the slides, press <kbd>D</kbd> to draw on them, <kbd>Esc</kbd> to stop, and <
 ## Publish
 
 1. Run `quarto render` and commit everything, including `docs/`, then push to GitHub.
-2. In the GitHub repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The site is password-protected by default with [StatiCrypt](https://github.com/robinmoisson/staticrypt): add a repository secret called `SITE_PASSWORD` under **Settings → Secrets and variables → Actions**. To publish without a password, set `PASSWORD_PROTECTION_ENABLED: "false"` near the top of `.github/workflows/publish-pages.yml`.
+2. In the GitHub repository, go to **Settings → Pages**, set **Source** to **Deploy from a branch**, and choose your branch and the `/docs` folder.
 
-The password only protects the HTML pages: PDFs, images and `search.json` stay readable by anyone who has their URL, and the repository itself should be private if its contents are.
+Anyone can then read the site. To put it behind a password, use [site-lock](https://github.com/Pat-Laub/site-lock), which encrypts the pages, slides, PDFs and images. Before the steps above:
+
+1. Run `quarto add Pat-Laub/site-lock`.
+2. Make a file called `_environment.local` containing `SITE_PASSWORD="four or five random words"`.
+3. Add a line saying `_environment.local` to `.gitignore` if it isn't there already, so that the password isn't published.
+
+Keep the repository private too, as its source files are not encrypted. GitHub Pages needs a paid plan to publish from a private repository.
 
 ## Changing the look
 

@@ -11,6 +11,9 @@
 # Stray outputs from rendering single files outside the project build
 *_files/
 
+# The site's password, if it has one (see README)
+/_environment.local
+
 # OS noise
 .DS_Store
 
