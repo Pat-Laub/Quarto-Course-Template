@@ -8,7 +8,7 @@ A [Quarto](https://quarto.org) template for a course website. Each lecture is wr
 2. In an empty folder, run
 
    ```bash
-   quarto use template Pat-Laub/Quarto-Course-Template@master
+   quarto use template Pat-Laub/Quarto-Course-Template
    ```
 
 3. Put your course name in `_quarto.yml` (`title` appears twice, plus the `subtitle` and `author` shown on every title slide) and in `index.qmd`.
