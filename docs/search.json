@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "My Course",
+    "title": "Example Course: Course Website Template",
     "section": "",
     "text": "Replace this box with a paragraph about your course: what it covers, who it is for, and how students should use these materials. This landing page is HTML-only; each lecture below is published as a web version, slide deck, and PDF from a single .qmd file.",
     "crumbs": [
@@ -12,7 +12,7 @@
   {
     "objectID": "index.html#lecture-materials",
     "href": "index.html#lecture-materials",
-    "title": "My Course",
+    "title": "Example Course: Course Website Template",
     "section": "Lecture Materials",
     "text": "Lecture Materials\n\n\nWeek 1 Getting Started\n\nCourse Introduction (pdf)\n\n\n\nLabs Computing\n\nLab 1: Getting Started",
     "crumbs": [
@@ -22,7 +22,7 @@
   {
     "objectID": "index.html#readings",
     "href": "index.html#readings",
-    "title": "My Course",
+    "title": "Example Course: Course Website Template",
     "section": "Readings",
     "text": "Readings\nAn example of Quarto’s citation support — the readings for this made-up course would be James et al. (2021) (freely available online) and Géron (2022). Cite works anywhere with @key; the reference list is generated from references.bib into the section below.",
     "crumbs": [
@@ -32,7 +32,7 @@
   {
     "objectID": "index.html#references",
     "href": "index.html#references",
-    "title": "My Course",
+    "title": "Example Course: Course Website Template",
     "section": "References",
     "text": "References\n\n\nGéron, Aurélien. 2022. Hands-on Machine Learning with Scikit-Learn, Keras, and TensorFlow. 3rd ed. O’Reilly Media.\n\n\nJames, Gareth, Daniela Witten, Trevor Hastie, and Robert Tibshirani. 2021. An Introduction to Statistical Learning, with Applications in r. 2nd ed. Springer.",
     "crumbs": [
@@ -42,7 +42,7 @@
   {
     "objectID": "index.html#copyright",
     "href": "index.html#copyright",
-    "title": "My Course",
+    "title": "Example Course: Course Website Template",
     "section": "Copyright",
     "text": "Copyright\nYour Name",
     "crumbs": [
