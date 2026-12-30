@@ -11,6 +11,8 @@ A [Quarto](https://quarto.org) template for a course website. Each lecture is wr
    quarto use template Pat-Laub/Quarto-Course-Template
    ```
 
+   For UNSW's colours and logo, use `Pat-Laub/Quarto-Course-Template@unsw` instead.
+
 3. Put your course name in `_quarto.yml` (`title` appears twice, plus the `subtitle` and `author` shown on every title slide) and in `index.qmd`.
 4. Run `quarto preview` to see the site update as you edit, or `quarto render` to build it into `docs/`.
 
