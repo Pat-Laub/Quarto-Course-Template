@@ -38,11 +38,11 @@ format:
     # The look of the pages, and how the slides are laid out on them, come from
     # the lecture-webpages extension; theme/web.scss only sets the colours and type.
     theme:
-      light: [theme/pagella/fonts.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss]
-      dark: [theme/pagella/fonts.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages-dark.scss]
+      light: [_extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss]
+      dark: [_extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages-dark.scss]
     respect-user-color-scheme: true
-    css: theme/pagella/katex-pagella.css
-    include-in-header: theme/pagella/pagella-metrics.html
+    css: [theme/pagella/fonts.css, theme/pagella/katex-pagella.css]
+    include-in-header: [theme/pagella/fonts.html, theme/pagella/pagella-metrics.html]
     toc: true
     toc-depth: 3
     shift-heading-level-by: 1
@@ -57,9 +57,8 @@ format:
 
   lecture-slides-revealjs:
     # The fixed 16:9 stage, the reveal.js fixes and the drawing tools all come
-    # from extensions vendored as git subtrees in _extensions/. Refresh with:
-    #   git subtree pull --prefix=_extensions/Pat-Laub/<name> \
-    #       <repo> <tag> --squash
+    # from the extensions in _extensions/. Update one with:
+    #   quarto update extension Pat-Laub/<name>
     output-ext: "slides.html"
     # Keep slide decks out of the site search results; students should land
     # on the web version and use its "Other Formats" links instead.
@@ -90,7 +89,7 @@ format:
     slide-number: c/t
     preview-links: false
     code-annotations: none
-    # Drawing on slides during a lecture (press D; Esc leaves drawing mode).
+    # Drawing on slides during a lecture (press D to open or close the tools).
     # Ink is saved per slide in the browser's localStorage, so it survives a
     # reload but is local to the machine you presented from.
     annotate:
