@@ -82,7 +82,6 @@ format:
     # Keep both slide arrows together in the bottom-right corner, clear of the
     # drawing rail on the right edge.
     controls-layout: bottom-right
-    controls-back-arrows: visible
     navigation-mode: linear
     # No blackout on V, B or . -- too easy to bump.
     pause: false
