@@ -1,5 +1,5 @@
 # Files excluded when someone runs
-#   quarto use template Pat-Laub/Quarto-Course-Template
+#   quarto use template Pat-Laub/Quarto-Course-Template@unsw
 # so they get a clean starting point.
 #
 # Rendered output (recreated by `quarto render`).

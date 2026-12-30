@@ -1,6 +1,6 @@
 # Quarto-Course-Template
 
-A [Quarto](https://quarto.org) template for a course website. Each lecture is written once, as a single `.qmd` file, and published as a web version, a slide deck and a PDF of the slides.
+A [Quarto](https://quarto.org) template for a UNSW course website. Each lecture is written once, as a single `.qmd` file, and published as a web version, a slide deck and a PDF of the slides.
 
 ## Set up
 
@@ -8,10 +8,10 @@ A [Quarto](https://quarto.org) template for a course website. Each lecture is wr
 2. In an empty folder, run
 
    ```bash
-   quarto use template Pat-Laub/Quarto-Course-Template
+   quarto use template Pat-Laub/Quarto-Course-Template@unsw
    ```
 
-   For UNSW's colours and logo, use `Pat-Laub/Quarto-Course-Template@unsw` instead.
+   Leave out `@unsw` for the version without UNSW's colours and logo.
 
 3. Put your course name in `_quarto.yml` (`title` appears twice, plus the `subtitle` and `author` shown on every title slide) and in `index.qmd`.
 4. Run `quarto preview` to see the site update as you edit, or `quarto render` to build it into `docs/`.
@@ -52,4 +52,4 @@ Keep the repository private too, as its source files are not encrypted. GitHub P
 
 ## Changing the look
 
-The slide colours are in `theme/slides.scss`, the web page colours are in `theme/web.scss`, the fonts are in `theme/pagella/` and the logo is `theme/logo.svg`. Everything else comes from the extensions in `_extensions/Pat-Laub/`: `lecture-slides` does the slides, `lecture-webpages` the web pages (light and dark) and `annotate` the drawing tools.
+`unsw-theme/` has the UNSW colours, fonts and logo. It is a copy of [unsw-theme](https://github.com/Pat-Laub/unsw-theme), so put changes for your own course in a stylesheet of your own, listed after it in `_quarto.yml`. Everything else comes from the extensions in `_extensions/Pat-Laub/`: `lecture-slides` does the slides, `lecture-webpages` the web pages (light and dark) and `annotate` the drawing tools.

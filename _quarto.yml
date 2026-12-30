@@ -1,5 +1,5 @@
 project:
-  title: "My Course"
+  title: "UNSW Course Template"
   type: website
   # Which files Quarto renders (notebooks and stray markdown are skipped).
   render:
@@ -9,14 +9,14 @@ project:
   # Committed to git so GitHub Pages can serve the site straight from docs/.
   output-dir: docs
   resources:
-    - /theme/pagella/fonts/
+    - /unsw-theme/pagella/fonts/
   post-render:
     # Turns every .slides.html deck into a matching .pdf (needs Chrome;
     # skipped with a warning if Chrome isn't installed).
     - scripts/print_slides_pdfs.py
 
 website:
-  title: "My Course"
+  title: "UNSW Course Template"
   page-navigation: true
   sidebar:
     # Add an entry here whenever you add a new lecture/lab file.
@@ -36,13 +36,13 @@ website:
 format:
   html:
     # The look of the pages, and how the slides are laid out on them, come from
-    # the lecture-webpages extension; theme/web.scss only sets the colours and type.
+    # the lecture-webpages extension; unsw-theme/unsw-web.scss only sets the colours and type.
     theme:
-      light: [theme/pagella/fonts.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss]
-      dark: [theme/pagella/fonts.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, theme/web.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages-dark.scss]
+      light: [unsw-theme/pagella/fonts.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, unsw-theme/unsw-web.scss]
+      dark: [unsw-theme/pagella/fonts.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, unsw-theme/unsw-web.scss, unsw-theme/unsw-web-dark.scss]
     respect-user-color-scheme: true
-    css: theme/pagella/katex-pagella.css
-    include-in-header: theme/pagella/pagella-metrics.html
+    css: unsw-theme/pagella/katex-pagella.css
+    include-in-header: unsw-theme/pagella/pagella-metrics.html
     toc: true
     toc-depth: 3
     shift-heading-level-by: 1
@@ -64,15 +64,15 @@ format:
     # Keep slide decks out of the site search results; students should land
     # on the web version and use its "Other Formats" links instead.
     search: false
-    # Added after the extension's own lecture-slides.scss. theme/slides.scss
+    # Added after the extension's own lecture-slides.scss. unsw-theme/unsw-theme.scss
     # supplies the colours and type; annotate.scss is listed here because it uses
     # the deck's colours.
     theme:
-      - theme/pagella/fonts.scss
-      - theme/slides.scss
+      - unsw-theme/pagella/fonts.scss
+      - unsw-theme/unsw-theme.scss
       - _extensions/Pat-Laub/annotate/annotate.scss
-    css: theme/pagella/katex-pagella.css
-    include-in-header: theme/pagella/pagella-metrics.html
+    css: unsw-theme/pagella/katex-pagella.css
+    include-in-header: unsw-theme/pagella/pagella-metrics.html
     controls: true
     # Arrows and corner buttons show only while the mouse moves; a touch screen
     # always shows them.
@@ -85,7 +85,7 @@ format:
     navigation-mode: linear
     # No blackout on V, B or . -- too easy to bump.
     pause: false
-    logo: theme/logo.svg
+    logo: unsw-theme/unsw-logo.png
     transition: none
     slide-number: c/t
     preview-links: false
@@ -107,7 +107,7 @@ format:
       heading: Lecture Outline
 
 # Shown on each slide deck's title slide; override in any page's front matter.
-subtitle: "Example Course"
+subtitle: "ACTL0000 Example Course"
 author: "Your Name"
 
 bibliography: references.bib

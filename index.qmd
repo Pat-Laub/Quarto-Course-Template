@@ -1,6 +1,6 @@
 ---
-title: "My Course"
-subtitle: "Course materials hosted with Quarto — web pages, slides & PDFs from one source"
+title: "Example Course: Course Website Template"
+subtitle: "UNSW course materials hosted with Quarto — web pages, slides & PDFs from one source"
 author: "Your Name"
 format:
   html: default
