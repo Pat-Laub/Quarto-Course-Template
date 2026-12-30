@@ -35,7 +35,7 @@ If you don't run code, delete the code cells instead.
 Pages that should not have slides (like the labs and the home page) say `format: html` in their front matter.
 Content for only one version goes inside `::: {.content-visible when-format="html"}` (or `"revealjs"`).
 
-In the slides, press <kbd>D</kbd> to draw on them, <kbd>Esc</kbd> to stop, and <kbd>S</kbd> for the speaker view.
+In the slides, press <kbd>D</kbd> to draw on them, <kbd>D</kbd> again to put the tools away, and <kbd>S</kbd> for the speaker view.
 
 ## Publish
 

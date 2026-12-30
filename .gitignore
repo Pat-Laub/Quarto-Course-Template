@@ -21,7 +21,7 @@
 !docs/**/*_files/
 !docs/**/*_files/**
 
-# Dropbox sync artifacts (this project lives in a synced folder)
+# Dropbox sync artifacts
 *conflicted copy*
 
 # Playwright
