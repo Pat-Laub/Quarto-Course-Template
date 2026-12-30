@@ -14,7 +14,15 @@ A [Quarto](https://quarto.org) template for a course website. Each lecture is wr
 3. Put your course name in `_quarto.yml` (`title` appears twice, plus the `subtitle` and `author` shown on every title slide) and in `index.qmd`.
 4. Run `quarto preview` to see the site update as you edit, or `quarto render` to build it into `docs/`.
 
-The example lecture runs one Python code cell, so rendering it as-is needs the packages in `requirements.txt` (`pip install -r requirements.txt`). If you don't run code, delete the code cells instead.
+The example lecture runs one Python code cell, so rendering it as-is needs the packages in `requirements.txt`. With [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv venv
+source .venv/bin/activate
+uv pip install -r requirements.txt
+```
+
+If you don't run code, delete the code cells instead.
 
 ## Add a lecture
 
