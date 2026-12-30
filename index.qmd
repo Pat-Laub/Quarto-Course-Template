@@ -4,6 +4,9 @@ subtitle: "UNSW course materials hosted with Quarto — web pages, slides & PDFs
 author: "Your Name"
 format:
   html: default
+html-math-method:
+  method: katex
+  url: "unsw-theme/katex/"
 ---
 
 ::: {.course-overview}
